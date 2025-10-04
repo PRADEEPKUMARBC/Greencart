@@ -10,6 +10,7 @@ import productRouter from './routes/productRoute.js';
 import cartRouter from './routes/cartRoute.js';
 import addressRouter from './routes/addressRoute.js';
 import orderRouter from './routes/orderRoute.js';
+import { stripeWebhooks } from './controllers/orderController.js';
 
 const app = express();
 const port = process.env.PORT || 4000;
@@ -24,6 +25,8 @@ app.use(cors({
   origin: ['http://localhost:5173'],
   credentials: true
 }));
+
+app.post('/stripe', express.raw({ type: 'application/json'}), stripeWebhooks)
 
 // Root test route
 app.get('/', (req, res) => res.send('✅ API is working!'));
